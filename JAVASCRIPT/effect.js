@@ -1,6 +1,7 @@
 export class Effect {
-  constructor(Name, Force, Turn, ApplyEffect, RemoveEffect){
+  constructor(Name, Type, Force, Turn, ApplyEffect, RemoveEffect){
     this._name = Name;
+    this._type = Type;
     this._force = Force;
     this._turn = Turn;
     this._applyEffect = ApplyEffect;
@@ -17,13 +18,16 @@ export class Effect {
   static addPm(force, turn) {
     return new Effect(
       "+pm",
+      "bonus",
       force,
       turn,
       (caster, target) => {     
         target.pm += force;
+        target.effectPm += force;
       },
       (caster, target) => {        
         target.pm -= force;
+        target.effectPm -= force;
       }
     );
   }
@@ -31,41 +35,121 @@ export class Effect {
   static removePm(force, turn){
     return new Effect(
       "-pm",
+      "malus",
       force,
       turn,
       (caster, target) => {
-        target.pm -= force;
+        target.removePm(force);
+        target.effectPm -= force;
       },
       (caster, target) => {
-        target.pm += force;
+        target.addPm(force);
+        target.effectPm += force;
       }
     );
   }
   
-  static addSilence(turn) {
+  static addCantCastBonus(turn) {
     return new Effect(
-      "silence",
+      "Silence bonus",
+      "malus",
       0,
       turn,
       (caster, target) => {        
-        target._isSilence = true;
+        target.isCastBonus = false;
       },
       (caster, target) => {        
-        target._isSilence = false; 
+        target.isCastBonus = true; 
       }
     );
   }
 
-  static addShield(force, turn) {
+  static addCantCastMalus(turn) {
     return new Effect(
-      "Bouclier",
-      force,
+      "Silence malus",
+      "malus",
+      0,
+      turn,
+      (caster, target) => {        
+        target.isCastMalus = false;
+      },
+      (caster, target) => {        
+        target.isCastMalus= true; 
+      }
+    );
+  }
+
+  static addCantCastDeplacement(turn) {
+    return new Effect(
+      "Silence déplacement",
+      "malus",
+      0,
+      turn,
+      (caster, target) => {        
+        target.isCastDeplacement = false;
+      },
+      (caster, target) => {        
+        target.isCastDeplacement = true; 
+      }
+    );
+  }
+  
+  static addShieldBonus(turn = 1) {
+    return new Effect(
+      "Bouclier bonus",
+      "bonus",
+      0,
       turn,
       (caster, target) => {
-        target.isShield = true;    
+        target.isShieldBonus = true;    
       },
       (caster, target) => {
-        target.isShield = false;
+        target.isShieldBonus = false;
+      }
+    );
+  }
+
+  static addShieldMalus(turn = 1) {
+    return new Effect(
+      "Bouclier malus",
+      "bonus",
+      0,
+      turn,
+      (caster, target) => {
+        target.isShieldMalus = true;    
+      },
+      (caster, target) => {
+        target.isShieldMalus = false;
+      }
+    );
+  }
+
+  static addShieldDeplacement(turn = 1) {
+    return new Effect(
+      "Bouclier deplacement",
+      "bonus",
+      0,
+      turn,
+      (caster, target) => {
+        target.isShieldDeplacement = true;    
+      },
+      (caster, target) => {
+        target.isShieldDeplacement = false;
+      }
+    );
+  }
+  
+  static addPower(turn = 1) {
+    return new Effect(
+      "Puissance",
+      "bonus",
+      0,
+      turn,
+      (caster, target) => {
+        target.isPower = true;    
+      },
+      (caster, target) => {
+        target.isPower = false;
       }
     );
   }

@@ -1,25 +1,16 @@
-export class UIManager{
-  constructor(GameManagerInstance){
-    // Instance
-    this._game = GameManagerInstance;
+import { Classe } from "./classe.js";
 
-    // Hidden
-    this._hiddenGame = null;
-    this._textHiddenGame = null;
-
-    // Debug
-    this._debugWindow = null;
-    this._debugText = null;
-    this._debugButton = null;
-
-    // Météo
+export class UiManager{
+  constructor(){
+    
+    // Container
+    this._gameCont = null;
+    this._contUi = null;
+    this._alertPhase = null;
+    
+    // Weather
+    this._listWeather = null;
     this._elemWeather = null;
-
-    // Character
-    this._character0 = null;
-    this._character1 = null;
-    this._character2 = null;
-    this._character3 = null;
 
     // Info player
     this._contInfoPlayer = null;
@@ -34,29 +25,119 @@ export class UIManager{
     this._elemCharacterInfoPlayerLeft = null;
     this._elemTextInfoPlayerLeft = null;
 
-    // Button Action
-    this._buttonMove = null;
-    this._buttonPass = null;
-
-    // Victory
-    this._buttonRestart = null;
-    this._buttonQuit = null;
-    this._containerVictory = null;
-    this._textVictory = null;
-
-    // Hand
-    this._tileHandSlot0 = null;
-    this._tileHandSlot1 = null;
-    this._tileHandSlot2 = null;
-    
     // Log fight
     this._logFight = null;
     this._textLogFight = [];
     this._maxLineLog = 50;
     this._numberLineLog = 0;
+
+    // Victory
+    this._contVictory = null;
+    this._contButtonVictory = null;
+    this._textVictory = null;
+    
+    this._buttonRestart = null;
+    this._buttonQuit = null;
+  }
+
+  //Load
+  async load(){
+    // Load elem
+    await this.loadElement();
+
+    // Load event
+    await this.loadEvent();
+
+    // Load loadVariable
+    await this.loadVariable();
+
+    // Display elem
+    await this.displayElem();
+  }
+  async loadElement(){    
+    // Game container
+    this._gameCont = document.getElementById("gameCont");   
+    this._contUi = document.getElementById("contUi");
+    this._alertPhase = document.getElementById("alertPhase");
+    
+    // Weather
+    this._elemWeather = document.getElementById("elemWeather");
+
+    // Info player base
+    this._contInfoPlayer = document.getElementById("contInfoPlayer");
+
+    // Info player right
+    this._contInfoPlayerRight = document.getElementById("contInfoPlayerRight");
+    this._elemCharacterInfoPlayerRight = document.getElementById("elemCharacterInfoPlayerRight");
+    this._elemTextInfoPlayerRight = document.getElementById("elemTextInfoPlayerRight");
+
+    // Info player left
+    this._contInfoPlayerLeft = document.getElementById("contInfoPlayerLeft");
+    this._elemCharacterInfoPlayerLeft = document.getElementById("elemCharacterInfoPlayerLeft");
+    this._elemTextInfoPlayerLeft = document.getElementById("elemTextInfoPlayerLeft");
+    
+    // Log fight 
+    this._logFight = document.getElementById("logFight");
+
+    // Victory
+    this._contVictory = document.getElementById("contVictory");
+    this._contButtonVictory = document.getElementById("contButtonVictory");
+    this._textVictory = document.getElementById("textVictory");
+
+    this._buttonRestart = document.getElementById("buttonRestart");
+    this._buttonQuit = document.getElementById("buttonQuit");
+  }
+  async loadEvent(){
+    // Button Victory
+    this._buttonQuit.addEventListener("click", () => { this.clickQuitButton(); });
+    this._buttonRestart.addEventListener("click", () => { this.clickRestartButton(); });
+  }
+  async loadVariable(){    
+    // Slots card
+    this._slots = [];
+    
+    // Weather
+    this._listWeather = ["weather-snow", "weather-rain", "weather-wind"/*, "fog", "rain", "solar storm"*/];     
+  }
+  async displayElem(){
+    // Container
+    this._gameCont.style.display = "flex";
+    this._contUi.style.display = "flex";
+    
+    // Info player
+    this._contInfoPlayer.style.display = "flex";
+
+    // Right
+    this._contInfoPlayerRight.style.display = "flex";
+    this._elemCharacterInfoPlayerRight.style.display = "block";
+    this._elemTextInfoPlayerRight.style.display = "block";
+
+    // Left
+    this._contInfoPlayerLeft.style.display = "flex";
+    this._elemCharacterInfoPlayerLeft.style.display = "block";
+    this._elemTextInfoPlayerLeft.style.display = "block";
+
+    // Log fight
+    this._logFight.style.display = "block";
   }
 
   // Getter Setter
+
+  // Game container
+  get gameCont(){
+    return this._gameCont;
+  }
+  set gameCont(value){
+    this._gameCont = value;
+  }
+
+  get contUi(){
+    return this._contUi;
+  }
+  set contUi(value){
+    this._contUi = value;
+  }
+  
   // Log Fight
   get textLogFight() {
     return this._textLogFight;
@@ -72,195 +153,57 @@ export class UIManager{
     this._maxLineLog = value;
   }
 
-  // Debug
-  get debugWindow() {
-    return this._debugWindow;
-  }
-  set debugText(value) {
-    this._debugText.textContent = value;
-  }
-  debugFunction(){
-    
-  }
-
   // Other
   get elemWeather() {
     return this._elemWeather;
   }
 
-  // Hidden game
-  get hiddenGame(){
-    return this._hiddenGame;
-  }
-  get textHiddenGame(){
-    return this._textHiddenGame;
+  set elemWeather(value){
+    this._elemWeather = value;
   }
 
-  // Can
-  canPass(){
-    if (!this._game.currentPlayer.isPlayerIA &&
-        !this._game.currentPlayer.isTurnFinish &&
-        !this._game.currentPlayer.isWalking){
+  // Phase turn 
+  async showAlertPhase(state, text){
+    if(state){
+      this._alertPhase.textContent = text;
+      this._alertPhase.classList.remove("displayNone");
+      void this._alertPhase.offsetWidth;
       
-      return true;
+      this._alertPhase.classList.add("visible");
+      await this.waitTransition(this._alertPhase);
+
+      //await this.wait(1000);
+      await this.showAlertPhase(false);
     }
     else{
-      return false;
-    }
-    
-    return false;
-  }
-  cantPass(){
-    if (this._game.currentPlayer.isPlayerIA) this.addTextLog("Ce n'est pas a votre tour de jouer !");
-    if (this._game.currentPlayer.isTurnFinish) this.addTextLog("Ce n'est pas a votre tour de jouer !");
-    if (this._game.currentPlayer.isDie) this.addTextLog("Vous êtes mort !");
-    if (this._game.currentPlayer.isCast) this.addTextLog("Vous lancer un sort impossible de marcher !")
-    if (this._game.currentPlayer.isWalking) this.addTextLog("Vous marcher impossible de passer votre tour !")
-  }
-  canMove(){
-    if (!this._game.currentPlayer.isPlayerIA &&
-        !this._game.currentPlayer.isTurnFinish &&
-        this._game.currentPlayer.pm > 0 &&
-        !this._game.currentPlayer.isDie &&
-        !this._game.currentPlayer.isCast){
-      
-      return true;
-    }
-    else{
-      return false;
-    }
-    
-    return false;
-  }
-  cantMove(){
-    if (this._game.currentPlayer.isPlayerIA) this.addTextLog("Ce n'est pas a votre tour de jouer !");
-    if (this._game.currentPlayer.isTurnFinish) this.addTextLog("Ce n'est pas a votre tour de jouer !");
-    if (this._game.currentPlayer.pm <= 0) this.addTextLog("Vous n'avez plus de point de mouvement !");
-    if (this._game.currentPlayer.isDie) this.addTextLog("Vous êtes mort !");
-    if (this._game.currentPlayer.isCast) this.addTextLog("Vous lancer un sort impossible de marcher !")
-  }
+      this._alertPhase.classList.remove("visible");
+      await this.waitTransition(this._alertPhase);
   
-  // Function
-  //Load
-  async load(){
-    // Charge les éléments
-    this.loadDoc();
-
-    // Charge les événements
-    this.loadEvent();
-  }
-  loadDoc(){
-    // Hidden
-    this._hiddenGame = document.getElementById("hiddenGame");
-    this._textHiddenGame = this._hiddenGame.querySelector(".textHiddenGame");
-    this._textHiddenGame.textContent = "Chargement du jeu...";
-
-    // Debug
-    this._debugWindow = document.getElementById("debugWindow");
-    this._debugText = this._debugWindow.querySelector(".debugText");
-    this._debugButton = document.getElementById("debugButton");
-
-    // Weather
-    this._elemWeather = document.getElementById("elemWeather");
-
-    // Character
-    this._character0 = document.getElementById("character0");
-    this._character1 = document.getElementById("character1");
-    this._character2 = document.getElementById("character2");
-    this._character3 = document.getElementById("character3");
-
-    // Info player
-    this._contInfoPlayer = document.querySelector(".contInfoPlayer");
-
-    // Right
-    this._contInfoPlayerRight = this._contInfoPlayer.querySelector(".contInfoPlayerRight");
-    this._elemCharacterInfoPlayerRight = this._contInfoPlayerRight.querySelector(".elemCharacterInfoPlayerRight");
-    this._elemTextInfoPlayerRight = this._contInfoPlayerRight.querySelector(".elemTextInfoPlayerRight");
-
-    // Left
-    this._contInfoPlayerLeft = this._contInfoPlayer.querySelector(".contInfoPlayerLeft");
-    this._elemCharacterInfoPlayerLeft = this._contInfoPlayerLeft.querySelector(".elemCharacterInfoPlayerLeft");
-    this._elemTextInfoPlayerLeft = this._contInfoPlayerLeft.querySelector(".elemTextInfoPlayerLeft");
-    
-    // Action
-    this._buttonMove = document.getElementById("buttonMove");
-    this._buttonPass = document.getElementById("buttonPass");
-
-    // Victory
-    this._buttonRestart = document.getElementById("buttonRestart");
-    this._buttonQuit = document.getElementById("buttonQuit");
-    this._containerVictory = document.getElementById("containerVictory");
-    this._textVictory = this._containerVictory.querySelector(".textVictory");
-
-    // Hand
-    this._tileHandSlot0 = document.getElementById("tileHandSlot0");
-    this._tileHandSlot1 = document.getElementById("tileHandSlot1");
-    this._tileHandSlot2 = document.getElementById("tileHandSlot2");
-
-    // Log fight 
-    this._logFight = document.getElementById("logFight");
-  
-  }
-  loadEvent(){    
-    // Button Action
-    this._buttonMove.addEventListener("click", () => { this.clickMoveButton(); } );
-    this._buttonPass.addEventListener("click", () => { this.clickPassButton(); });
-
-    // Button Victory
-    this._buttonQuit.addEventListener("click", () => { this.clickQuitButton(); });
-    this._buttonRestart.addEventListener("click", () => { this.clickRestartButton(); });
-    
-    // Button base
-    document.addEventListener("pointerdown", e => e.target.closest(".buttonBase")?.classList.add("pressed"));
-    document.addEventListener("pointerup", e => e.target.closest(".buttonBase")?.classList.remove("pressed"));
-    document.addEventListener("pointercancel", e => e.target.closest(".buttonBase")?.classList.remove("pressed"));
-
-    // Debug
-    this._debugButton.addEventListener("click", () => { this.debugFunction(); });
-
-    // Tile hand
-    this._tileHandSlot0.addEventListener("click", async () => { this.clickTileHandSlot(0); });
-    this._tileHandSlot1.addEventListener("click", async () => { this.clickTileHandSlot(1); });
-    this._tileHandSlot2.addEventListener("click", async () => { this.clickTileHandSlot(2); });
-    //this._tileHandSlot3.addEventListener("click", () => { if(this._game.player1.turnFinish === false){ await this._game.player1.useCard(3); } });
-    //this._tileHandSlot4.addEventListener("click", () => { if(this._game.player1.turnFinish === false){ await this._game.player1.useCard(4); } });     
-  }
-
-  async clickTileHandSlot(index){    
-    if(!this._game.currentPlayer.isPlayerIA &&
-       !this._game.currentPlayer.isTurnFinish){
-      
-      await this._game.currentPlayer.useCard(index, this._game.selectedPlayer);
-    }
-    else{
-      if (this._game.currentPlayer.isPlayerIA) this.addTextLog("Ce n'est pas a votre tour de jouer !");
-      if (this._game.currentPlayer.isTurnFinish) this.addTextLog("Ce n'est pas a votre tour de jouer !");
+      this._alertPhase.classList.add("displayNone");
+      this._alertPhase.textContent = "";
     }
   }
-
-  // Action
-  async clickMoveButton(){    
-    if (this.canMove()){
-      // Ajoute un node path
-      this._game.currentPlayer.addNodePath(1, 1);
-        
-      if(!this._game.currentPlayer.isWalking){ await this._game.currentPlayer.move(1); }
-    }
-    else{
-      this.cantMove();
-    }
-  }
-  clickPassButton(){    
-    if(this.canPass()){
-      
-      this._game.endTurnPlayer();
-    }
-    else{
-      this.cantPass();
-    }
+  textAlertPhase(value){
+    this._alertPhase.textContent = value;
   }
 
   // Victory
+  showVictory(value, player, game){
+    if(value){
+      // Affiche le conteneur et déclare le joueur gagnant
+      this._contVictory.classList.remove("displayNone");
+      
+      if(player.isPlayerIA) isTeamIa = this._textVictory.textContent = "Les gagnants sont l'équipe IA de " + game.allTeam[player.teamIndex][0].name + " & " + game.allTeam[player.teamIndex][1].name;
+      else isTeamIa = this._textVictory.textContent = "Les gagnants sont l'équipe de " + game.allTeam[player.teamIndex][0].name + " & " + game.allTeam[player.teamIndex][1].name; 
+    }
+    else{
+      this._contVictory.classList.add("displayNone");
+      this._textVictory.textContent = "";
+    }  
+  }
+  textVictory(value){
+    this._textVictory.textContent = value;
+  }
   clickRestartButton(){
     window.location.reload();
   }
@@ -268,32 +211,6 @@ export class UIManager{
     window.location.replace("index.html");
   }
   
-  updateHand() {
-    // Variable
-    const hand = this._game.currentPlayer.hand;
-    const slots = [this._tileHandSlot0, this._tileHandSlot1, this._tileHandSlot2];
-
-    // Parcourt tout les slots
-    for (let i = 0; i < slots.length; i++) {
-      // Variable
-      const card = hand[i];
-
-      // Si Card = non null
-      if (card && card._icon) {
-        
-        // Affiche la tuile et ajoute un background
-        slots[i].style.display = "flex";
-        slots[i].style.backgroundImage = card._icon;
-      }
-      else {
-        
-        // Cache la tuile et retire le background
-        slots[i].style.display = "none";
-        slots[i].style.backgroundImage = "none";
-      }
-    }
-  }
-
   // Log fight
   addTextLogFight(text, caster, target) {
     // Si le nombre de ligne dépasse le maximum autorisé
@@ -318,39 +235,36 @@ export class UIManager{
   }
 
   // Info player
-  profileSelectedPlayer(){
-    const race = this._game.selectedPlayer.getRace();
-    this._elemCharacterInfoPlayerRight.style.backgroundImage = `url('IMAGE/CHARACTER/${race}/profile.png')`;
+  profileSelectedPlayer(selectedPlayer){
+    const classe = selectedPlayer.classe._id;
+    this._elemCharacterInfoPlayerRight.style.backgroundImage = `url('IMAGE/CHARACTER/${classe}/profile.png')`;
   }
-
-  currentInfoPlayer(){
-    const race = this._game.currentPlayer.getRace();    
-    this._elemCharacterInfoPlayerLeft.style.backgroundImage = `url('IMAGE/CHARACTER/${race}/profile.png')`; 
-    this._elemTextInfoPlayerLeft.textContent = this._game.currentPlayer ? `${this._game.currentPlayer.name}: ${this._game.currentPlayer.pm} pm` : "";    
+  currentInfoPlayer(currentPlayer){
+    const classeId = currentPlayer.classe._id;    
+    this._elemCharacterInfoPlayerLeft.style.backgroundImage = `url('IMAGE/CHARACTER/${classeId}/profile.png')`; 
+    this._elemTextInfoPlayerLeft.textContent = currentPlayer ? `${currentPlayer.name}: ${currentPlayer.pm} pm` : "";    
   }
-
-  // Info player
-  targetInfoPlayer(){
+  targetInfoPlayer(selectedPlayer){
     // Si aucun joueur selectioné
-    if(this._game.selectedPlayer === null){
+    if(selectedPlayer === null){
       
       // Reset Texte & Profile
-      this._elemTextInfoPlayerRight.textContent = this._game.selectedPlayer ? `${this._game.selectedPlayer.name}: ${this._game.selectedPlayer.pm} pm` : "";
+      this._elemTextInfoPlayerRight.textContent = selectedPlayer ? `${selectedPlayer.name}: ${selectedPlayer.pm} pm` : "";
       this._elemCharacterInfoPlayerRight.style.backgroundImage = ""; 
     }
     // Si le joueur selectionné est mort
-    else if(this._game.selectedPlayer.isDie){
+    else if(selectedPlayer.isDie){
       
       // Ajoute le profile du joueur selectionné & pseudo & pm
-      this.profileSelectedPlayer();
-      this._elemTextInfoPlayerRight.textContent = this._game.selectedPlayer ? `${this._game.selectedPlayer.name}: ${this._game.selectedPlayer.currentTurnRespawn} tour` : "";
+      this.profileSelectedPlayer(selectedPlayer);
+      this._elemTextInfoPlayerRight.textContent = selectedPlayer ? `${selectedPlayer.name}: ${selectedPlayer.currentTurnRespawn} tour` : "";
     }
     // Si un joueur est déjà selectionné
     else{
 
       // Ajoute le profile du joueur selectionné & pseudo & pm
-      this.profileSelectedPlayer(); 
-      this._elemTextInfoPlayerRight.textContent = this._game.selectedPlayer ? `${this._game.selectedPlayer.name}: ${this._game.selectedPlayer.pm} pm` : "";
+      this.profileSelectedPlayer(selectedPlayer); 
+      this._elemTextInfoPlayerRight.textContent = selectedPlayer ? `${selectedPlayer.name}: ${selectedPlayer.pm} pm` : "";
     }
   }
 
@@ -362,11 +276,66 @@ export class UIManager{
     return target.effect.map(effect => `[${effect._name}`).join("");
   }
 
-  // Other
-  showVictory(player){
-    
-    // Affiche le conteneur et déclare le joueur gagnant
-    this._containerVictory.style.display = "flex";    
-    this._textVictory.textContent = "Winner " + player.name + " !";
+  // Wait
+  async wait(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
   }
+  waitAnimation(element) {
+    return new Promise(resolve => {
+      element.addEventListener('animationend', resolve, { once: true });
+    });
+
+    // SÉCURITÉ ANTI-BLOCAGE : Si au bout de 5 seconde la transition ne répond pas, on force la suite !
+      setTimeout(() => {
+        if (!resolved) {
+          resolved = true;
+          element.removeEventListener('transitionend', handler);
+          resolve();
+        }
+      }, 5000);
+  }
+  waitFinishTurn(getterCondition, valeurAttendue = true) {
+    return new Promise((resolve) => {
+      // Si la condition est déjà remplie tout de suite
+      if (getterCondition() === valeurAttendue) {
+        return resolve();
+      }
+
+      // Sinon, on vérifie régulièrement (intervalle léger de 50ms)
+      const interval = setInterval(() => {
+        if (getterCondition() === valeurAttendue) {
+          clearInterval(interval);
+          resolve();
+        }
+      }, 50);
+    });
+  }
+  async waitTransition(element, fallbackMs = 1500) {
+  if (!element) return Promise.resolve();
+
+  const style = getComputedStyle(element);
+  const duration = parseFloat(style.transitionDuration) || 0;
+  const delay = parseFloat(style.transitionDelay) || 0;
+
+  if (duration + delay <= 0) {
+    return Promise.resolve();
+  }
+
+  return new Promise(resolve => {
+    let settled = false;
+    let timer = null;
+
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      element.removeEventListener("transitionend", done);
+      resolve();
+    };
+
+    element.addEventListener("transitionend", done, { once: true });
+    timer = setTimeout(done, (duration + delay) * 1000 + fallbackMs);
+  });
+}
+
 }
