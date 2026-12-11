@@ -1,20 +1,21 @@
 /* Class */
-.containerUI {
+.contUi {
   /* Display */
-  display: flex; /* Les éléments sont fléxible */
+  display: none; /* Les éléments sont fléxible */
   flex-direction: column; /* Les éléments sont empilé en colonne verticale */
+  opacity: 0;
   
   /* Alignement */
   align-items: center; /* Aligne les éléments verticalement */
   justify-content: space-evenly; /* Répartie équitablement l'espace entre chaque élément horizontalement */
 
   /* Background */
-  background-image: url('../IMAGE/UI/background_ui.png'); /* Url de la localisation de l'image */
+  background-image: url('../IMAGE/UI/background_ui.jpg'); /* Url de la localisation de l'image */
   background-size: 100% 100%; /* étire a 100% en largeur et en hauteur  */
   background-repeat: no-repeat; /* Bloque la répétition de l'image */
   
   /* Size */
-  width: 95%; /* Taille de la largeur */
+  width: 100%; /* Taille de la largeur */
   height: 50%; /* Taille max de la hauteur */
   max-height: 100%;
 
@@ -24,12 +25,14 @@
   /* Others */
   box-sizing: border-box; /* Rend la taille fixe contre les éléments intérieur */
   flex-shrink: 0; /* 0= Rend la taille fixe contre les éléments extérieur */
+
+  transition: opacity 1s ease-in-out;
 }
 
 /* Log Fight */
 .logFight{ /* JS */
   /* Display */
-  display: block; /* Rend fléxible les élements enfants et aligne horizontalement */
+  display: none; /* Rend fléxible les élements enfants et aligne horizontalement */
   
   /* Text */
   font-size: clamp(10px, 4vw, 25px); /* Taille du texte (mini, normal, maxi) */
@@ -55,7 +58,7 @@
 }
 
 /* Action */
-.containerAction{
+.contAction{
   /* Display */
   display: flex; /* Aligne les enfants horizontalement de base (row) */
   
@@ -70,40 +73,83 @@
   /* Espace */
   gap: 20px; 
 }
-.buttonBase{
-  /* Display & Centrage du texte à l'intérieur */
-  display: flex;
-  justify-content: center;
-  align-items: center;
 
+.buttonMove{
   /* Size */
   flex: 1; /* Partage l'espace de manière égale entre Move et Pass */
   height: 100%; /* Décommente bien la hauteur ! */
   
+  /* Display */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 5px;
+  
   /* Background */
-  background-image: url('../IMAGE/ICON/background_button_up.png');
   background-size: 100% 100%; 
   background-position: center; 
   background-repeat: no-repeat; 
-  background-color: transparent;  
-  border: none; 
+  background-color: transparent;
+  background-image: url('../IMAGE/ICON/button_up.png');
+  border: none;
   
   /* Text */
-  font-size: clamp(20px, 4vw, 35px); /* Décommente la taille du texte */
-  color: #000000; 
+  font-size: clamp(9px , 2dvh, 30px);
+  color: hwb(114 78% 0%);
+  text-align: center;
+  text-decoration: none; /* Enleve le soulignement par defaut des liens <a> */
+  font-family: monospace;
+  font-weight: bold;
 
   /* Others */
   cursor: pointer; 
   -webkit-tap-highlight-color: transparent; 
   user-select: none;
 }
-.buttonBase.pressed{
+.buttonMove:active{
   /* Background */
-  background-image: url('../IMAGE/ICON/background_button_down.png');
+  background-image: url('../IMAGE/ICON/button_down.png');
+}
+
+.buttonPass{
+  /* Size */
+  flex: 1; /* Partage l'espace de manière égale entre Move et Pass */
+  height: 100%; /* Décommente bien la hauteur ! */
+
+  /* Display */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 5px;
+  
+  /* Background */
+  background-size: 100% 100%; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  background-color: transparent;
+  background-image: url('../IMAGE/ICON/button_up.png');
+  border: none;
+  
+  /* Text */
+  font-size: clamp(9px , 2dvh, 30px);
+  color: hwb(114 78% 0%);
+  text-align: center;
+  text-decoration: none; /* Enleve le soulignement par defaut des liens <a> */
+  font-family: monospace;
+  font-weight: bold;
+
+  /* Others */
+  cursor: pointer; 
+  -webkit-tap-highlight-color: transparent; 
+  user-select: none;
+}
+.buttonPass:active{
+  /* Background */
+  background-image: url('../IMAGE/ICON/button_down.png');
 }
 
 /* Hand */
-.containerHand{
+.contHand{
   /* Display */
   display: flex; /* Rend les éléments fléxibles et aligne horizontalement */
 
@@ -113,85 +159,74 @@
   
   /* Size */
   width: 78%; /* Taille de la largeur */
-  height: 20%;
+  height: 15%;
 
   /* Espace & Marge */
   margin-bottom: 10%;
+  gap: 5px;
 }
 .tileHand{
   /* Display */
-  display: none;
-  aspect-ratio: 1 / 1; /* Force le format carré */
+  display: flex;
+  position: relative;
   
   /* Border */
   border: 1px black solid; /* L'épaisseur, la couleur et le type de la bordure */
   border-radius: 5px; /* L'épaisseur arrondie de la bordure */
 
+  /* Size */
+  height: 100%;
+  flex: 1;
+}
+.tileHandIcon{
+  position: relative;
+  z-index: 1;
+  
+  /* Size */
+  height: 100%;
+  width: 100%;
+  
   /* Background */
   background-size: 100% 100%; /* Taille de l'image */
   background-position: center; /* Position de l'image */
-  background-repeat: no-repeat; /* Bloque la répètition de l'image */
-  
-  /* Size */
-  height: 100%; /* */
-  width: clamp(50px, 10dvh, 300px);  /* */
+  background-repeat: no-repeat; /* Bloque la répètition de l'image */  
 }
-
-/* Window Victory */
-.containerVictory{
-  /* Display */
-  display: none; /* Rend les éléments fléxibles et aligné horizontalement */
-  flex-direction: column; /* Empile les éléments verticalement */
-
-  /* Alignement */
-  place-items: center; /* Centre et aligne horizontalement les éléments */
-  justify-content: center; /* Centre et aligne verticalement les éléments */
-
+.tileHandHidden{  
   /* Position */
-  position: absolute; /* */
-  top: 18%; /* Position a partir du top */
+  position: absolute;
+  z-index: 2;
 
   /* Size */
-  width: 90%; /* Taille de la largeur */
-  height: 17%; /* Taille de la hauteur */
-
+  width: 100%;
+  height: 100%;
+  
   /* Background */
-  background-image: url('../IMAGE/UI/background_victory.png'); /* Localisation de l'image */
-  background-size: 100% 100%; /* Taille de l'image */
-
-  /* Espace */
-  padding: 20px; /* Marge intérieur */
-
-  /* Others */
-  z-index: 9999; /* Niveau de supperposition */
+  background-size: 100% 100%;
+  background-color: lab(0% 0 0 / 0.5333333333333333);
 }
-.containerButtonVictory{
-  /* Display */
-  display: flex; /* Rend les éléments fléxible et aligne horizontalement */
+.tileHandText{
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 
   /* Size */
-  width: 70%; /* Taille en largeur */ 
-  height: clamp(4dvh, 4dvh, 4dvh); /* Taille en hauteur */
-
-  /* Espace */
-  gap: 20px; /* Espace entre les éléments */
-
-  /* Others */
-  z-index: 9999; /* Niveau de supperposition */
-}
-.textVictory{
-  /* Espace */
-  margin-bottom: 30px; /* La taille de la marge en partant du bas */
+  height: auto;
+  width: 100%;
 
   /* Text */
-  font-size: clamp(30px, 5vw, 50px); /* Taille du texte */
-  text-align: center; /* Alignement du texte */
+  text-align: center;
+  color: white;
+  font-size: clamp(9px , 2.5dvh, 30px);
+  
 }
+
 
 /* Information Player */
 .contInfoPlayer{
   /* Flex */
-  display: flex;
+  display: none;
   flex-direction: horizontal;
 
   /* Size */
@@ -203,7 +238,7 @@
 }
 .contInfoPlayerLeft{
   /* Flex */
-  display: flex;
+  display: none;
   flex: 1;
   
   /* Center */
@@ -217,24 +252,26 @@
   gap: 10px;
 }
 .elemCharacterInfoPlayerLeft{
+  display: none;
+  
   /* Background */
   background-repeat: no-repeat;
   background-size: 100% 100%;
   
   /* Size */
   height: 100%;
-  width: 10%;
+  width: 15%;
 }
 .elemTextInfoPlayerLeft{
   /* Flex */
-  display: flex;
+  display: none;
   
   /* Size */
-  height: 100%;
-  width: 90%;
+  height: auto;
+  width: 75%;
 
   /* Text */
-  font-size: 2em;
+  font-size: clamp(9px , 2.5dvh, 30px);
   text-align: left;
 
   /* Alignement */
@@ -243,7 +280,7 @@
 
 .contInfoPlayerRight{
   /* Flex */
-  display: flex;
+  display: none;
   flex: 1;
 
   /* Alignement */
@@ -255,27 +292,34 @@
   gap: 10px;
 }
 .elemCharacterInfoPlayerRight{
+  display: none;
+  
   /* Background */
   background-repeat: no-repeat;
   background-size: 100% 100%;
 
   /* Size */
   height: 100%;
-  width: 10%;
+  width: 15%;
 }
 .elemTextInfoPlayerRight{
   /* Flex */
-  display: flex;
+  display: none;
 
   /* Alignement */
   align-items: center;
   justify-content: flex-end;
 
   /* Size */
-  height: 100%;
+  height: auto;
   width: 90%;
 
   /* Text */
-  font-size: 2em;
+  font-size: clamp(9px , 2.5dvh, 30px);
   text-align: right;
+}
+
+/* Other */
+.visible{
+  opacity: 1;
 }

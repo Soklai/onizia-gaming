@@ -1,0 +1,536 @@
+.gameCont {
+  display: none;
+  opacity: 0;
+  
+  /* Espace */
+  margin: 0 auto; /* Zéro marge et centrage */
+  padding: 0; /* Zéro marge intérieur */
+
+  /* Size */
+  width: clamp(100%, 100vw, 2000px); /* Taille de la largeur */
+  height: clamp(50dvh, 50dvh, 2000px); /* Taille de la hauteur */
+
+  /* Others */
+  position: relative; /* Point de position de référencement pour les enfants */      
+  flex-shrink: 0; /* Rend la taille fixe contre les éléments extérieur */
+
+  transition: opacity 1s ease-in-out;
+}
+
+/* Load Page */
+.hiddenGame{
+  /* Display */
+  display: none;
+  opacity: 1;
+  
+  /* Position */
+  position: absolute;
+  z-index: 10000;
+
+  /* Background */
+  background-color: black;
+  
+  /* Size */
+  height: 100%;
+  width: 100%;
+
+  /* Center */
+  justify-content: center;
+  align-items: center;
+
+  /* Transition */
+  transition: opacity 1s ease-in-out;
+}
+.textHiddenGame{
+  /* Text */
+  display: none;
+  color: white;  
+}
+.hiddenGame.is-invisible{
+  opacity: 0;
+}
+
+/* DEBUG */
+.debugWindow{  
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  left: 0%;
+  top: 0%;
+  
+  z-index: 10100;
+  
+  height: auto;
+  width: auto;
+  
+  font-size: 2em;
+  
+  /* Border */
+  border: 1px black solid; /* Taille, Couleur, Type de la bordure */
+  border-radius: 4px; /* Taille de l'épaisseur arrondie de la bordure */
+
+  /* Background */
+  background: rgba(255, 255, 255, 0.4); /* Couleur du background + oppacité */ 
+
+}
+.debugText{
+  display: flex;
+  height: auto;
+  width: auto;
+}
+.debugButton{
+  /* Display */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 5px;
+  
+  /* Background */
+  background-size: 100% 100%; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  background-color: transparent;
+  background-image: url('../IMAGE/ICON/button_up.png');
+  border: none;
+  
+  /* Text */
+  font-size: clamp(9px , 2dvh, 30px);
+  color: hwb(114 78% 0%);
+  text-align: center;
+  text-decoration: none; /* Enleve le soulignement par defaut des liens <a> */
+  font-family: monospace;
+  font-weight: bold;
+  
+  /* Size */
+  width: 50%;
+  height: 5%;
+}
+.debugButton:active{
+  background-image: url('../IMAGE/ICON/button_down.png');
+}
+
+/* Choice deck */
+.contChoiceClasse{
+  /* Display */
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  
+  align-items: center;
+  justify-content: center;
+
+  /* Position */
+  position: absolute;
+  z-index: 10001;
+
+  /* Size */
+  width: 100%;
+  height: 100%;
+  gap: 20px;
+  margin: 0;
+
+  /* Background */
+  background-image: url('../IMAGE/UI/background_ui.jpg');
+  background-repeat: none;
+  background-size: 100% 100%;
+
+  transition: opacity 1s ease-in-out;
+}
+
+.labelTextPseudo{
+  /* Display */
+  display: flex;
+
+  /* Size */
+  width: auto;
+
+  /* Text */
+  text-align: center;
+  font-size: clamp(9px , 2.5dvh, 30px);
+}
+.champTextPseudo{
+  /* Display */
+  display: flex;
+
+  /* Size */
+  width: auto;
+  height: 5%;
+  
+  /* Text */
+  text-align: center;
+  font-size: clamp(9px , 2.5dvh, 30px);
+}
+.textPlayerName{
+  /* Display */
+  display: flex;
+  
+  /* Size */
+  width: auto;
+  height: auto;
+  
+  /* Background */
+  background-size: 100% 100%;
+  
+  /* Text */
+  text-align: center; 
+  font-size: clamp(9px , 2.5dvh, 30px);
+}
+.contChoiceProfile{
+  /* Display */
+  display: flex;
+  flex-direction: row;
+
+  /* Size */
+  width: 83%;
+  height: 7%;
+
+  /* Espace */
+  gap: 15px;
+  
+}
+.elemClasseProfile{
+  /* Display */
+  display: flex;
+  flex: 1;
+  
+  /* Size */
+  height: 100%;
+
+  /* Background */
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.targetProfile{
+  /* Border */
+  border: 2px red solid;
+  border-radius: 5px;
+}
+
+.textClasseDetail{
+  display: flex;
+  
+  /* Size */
+  width: 83%;
+  height: auto;
+  
+  /* Background */
+  background-size: 100% 100%;
+
+  /* Text */
+  text-align: center;
+  font-size: clamp(9px , 2.0dvh, 30px);
+}
+
+.contSpell{
+  /* Display */
+  display: flex;
+  flex-direction: column;
+
+  /* Size */
+  width: 83%;
+  height: 30%;
+  gap: 2px;
+}
+.contSpellDetail{
+  /* Display */
+  display: flex; 
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+
+  /* Size */
+  width: 100%;
+  flex: 1;  
+}
+.iconSpell{
+  display: flex;
+  
+  /* Size */
+  width: 20%;
+  height: 100%;
+
+  /* Background */
+  background-size: 100% 100%;
+  
+}
+.textSpell{
+  /* Display */
+  display: flex;
+  
+  /* Size */
+  width: 75%;
+  height: auto;
+  
+  /* Text */
+  text-align: left;
+  font-size: clamp(9px , 1.5dvh, 30px);
+}
+
+.buttonChoiceClasse{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Size */
+  width: 50%;
+  height: 5%;
+  padding-bottom: 5px;
+  
+  /* Background */
+  background-size: 100% 100%; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  background-color: transparent;  
+  background-image: url('../IMAGE/ICON/button_up.png');
+  border: none;
+
+  /* Text */
+  font-size: clamp(9px , 2dvh, 30px);
+  color: hwb(114 78% 0%);
+  text-align: center;
+  text-decoration: none; /* Enleve le soulignement par defaut des liens <a> */
+  font-family: monospace;
+  font-weight: bold;
+}
+.buttonChoiceClasse:active{
+  background-image: url('../IMAGE/ICON/button_down.png');
+}
+
+/* Victory */
+.contVictory{
+  /* Display */
+  display: flex; /* Rend les éléments fléxibles et aligné horizontalement */
+  flex-direction: column; /* Empile les éléments verticalement */
+
+  /* Alignement */
+  place-items: center; /* Centre et aligne horizontalement les éléments */
+  justify-content: center; /* Centre et aligne verticalement les éléments */
+  gap: 10px;
+  
+  /* Position */
+  position: absolute; /* */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /* Size */
+  width: 90%; /* Taille de la largeur */
+  
+
+  /* Background */
+  background-image: url('../IMAGE/UI/background_victory.png'); /* Localisation de l'image */
+  background-size: 100% 100%; /* Taille de l'image */
+
+  /* Espace */
+  padding: 30px; /* Marge intérieur */
+
+  /* Others */
+  z-index: 9999; /* Niveau de supperposition */
+}
+.contButtonVictory{
+  /* Display */
+  display: flex; /* Rend les éléments fléxible et aligne horizontalement */
+
+  /* Size */
+  width: 70%; /* Taille en largeur */ 
+  height: clamp(4dvh, 4dvh, 4dvh); /* Taille en hauteur */
+
+  /* Espace */
+  gap: 20px; /* Espace entre les éléments */
+}
+
+.buttonRestart{
+  /* Display & Centrage du texte à l'intérieur */
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+
+  /* Size */
+  height: 100%; /* Décommente bien la hauteur ! */
+  padding-bottom: 5px;  
+  
+  /* Background */
+  background-size: 100% 100%; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  background-color: transparent;  
+  background-image: url('../IMAGE/ICON/button_up.png');
+  border: none;
+
+  /* Text */
+  font-size: clamp(9px , 1.5dvh, 30px);
+  color: hwb(114 78% 0%);
+  text-align: center;
+  text-decoration: none; /* Enleve le soulignement par defaut des liens <a> */
+  font-family: monospace;
+  font-weight: bold;
+  
+  /* Others */
+  cursor: pointer; 
+  -webkit-tap-highlight-color: transparent; 
+  user-select: none;
+}
+.buttonRestart:active{
+  /* Background */
+  background-image: url('../IMAGE/ICON/button_down.png');
+}
+
+.buttonQuit{
+  /* Display & Centrage du texte à l'intérieur */
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+
+  /* Size */
+  height: 100%; /* Décommente bien la hauteur ! */
+  padding-bottom: 5px;  
+  
+  /* Background */
+  background-size: 100% 100%; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  background-color: transparent;  
+  background-image: url('../IMAGE/ICON/button_up.png');
+  border: none;
+
+  /* Text */
+  font-size: clamp(9px , 1.5dvh, 30px);
+  color: hwb(114 78% 0%);
+  text-align: center;
+  text-decoration: none; /* Enleve le soulignement par defaut des liens <a> */
+  font-family: monospace;
+  font-weight: bold;
+  
+  /* Others */
+  cursor: pointer; 
+  -webkit-tap-highlight-color: transparent; 
+  user-select: none;
+}
+.buttonQuit:active{
+  /* Background */
+  background-image: url('../IMAGE/ICON/button_down.png');
+}
+.textVictory{
+  display: flex;
+  
+  /* Text */
+  font-size: clamp(12px, 2vw, 30px); /* Taille du texte */
+  text-align: center; /* Alignement du texte */
+  text-decoration: none; /* Enleve le soulignement par defaut des liens <a> */
+  font-family: monospace;
+  font-weight: bold;
+}
+
+/* Phase */
+.alertPhase{
+  /* Display */
+  display: flex;
+  opacity: 0;
+  
+  /* Position */
+  position: absolute;
+  z-index: 10005;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /* Size */
+  width: auto;
+  height: auto;
+
+  /* Text */
+  color: white;
+  text-align: center; 
+  font-size: clamp(9px , 2.5dvh, 30px);
+
+  /* Marge */
+  padding: 5px;
+  
+  /* Background */
+  background-color: lab(0% 0 0 / 0.5647058823529412);
+
+  transition: opacity 1.5s ease-in-out;
+}
+
+/* Alert error */
+.contAlertError{
+  /* Display */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  
+  /* Position */
+  position: absolute;
+  z-index: 10005;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /* Size */
+  width: auto;
+  height: auto;
+
+  /* Marge */
+  padding: 20px;
+  gap: 10px;
+  
+  /* Background */
+  background-image: url('../IMAGE/UI/background_victory.png'); /* Localisation de l'image */
+  background-size: 100% 100%; /* Taille de l'image */
+}
+.textAlertError{
+  display: flex;
+  flex: 1;
+  
+  /* Text */
+  font-size: clamp(9px , 2.0dvh, 30px); /* Taille du texte */
+  text-align: center; /* Alignement du texte */
+}
+.buttonAlertError{
+  /* Display */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 5px;
+
+  /* Size */
+  width: 50%;
+  height: auto;
+  
+  /* Background */
+  background-size: 100% 100%; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  background-color: transparent;
+  background-image: url('../IMAGE/ICON/button_up.png');
+  border: none;
+  
+  /* Text */
+  font-size: clamp(9px , 1.5dvh, 30px);
+  color: hwb(114 78% 0%);
+  text-align: center;
+  text-decoration: none; /* Enleve le soulignement par defaut des liens <a> */
+  font-family: monospace;
+  font-weight: bold;
+
+  /* Others */
+  cursor: pointer; 
+  -webkit-tap-highlight-color: transparent; 
+  user-select: none;
+
+}
+.buttonAlertError:active{
+  /* Background */
+  background-image: url('../IMAGE/ICON/button_down.png');
+}
+
+/* Other */
+.visible{
+  opacity: 1;
+}
+.displayNone{
+  display: none;
+}

@@ -1,44 +1,152 @@
-/* Header */
-.banniere {
-  background-image: url('onitools_bandeau.png');
-  background-size: cover; /* Remplace 100% 100% pour eviter de deformer l'image */
-  background-position: center;
-  background-repeat: no-repeat;
-  height: 100px;
-
-  border: 1px black solid;
-  border-radius: 5px;
-}
-
-/* Main */
-h1 {
-  background-color: skyblue;
-  border: 1px black solid;
-  border-radius: 5px;
+html{
+  /* Size */
+  height: 100dvh;
   
-  color: black;
-  font-size: 1.5em;
-  text-align: center;
+  /* Background */
+  background-image: url('../IMAGE/UI/background_ui.jpg');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-attachment: fixed;
+  image-rendering: pixelated;
 
-  margin-top: 5px;
-  margin-bottom: 5px;
+  margin: 0;
+  overflow: hidden;
+  box-sizing: border-box;
 }
-p {
-  font-size: 1em;
-  text-align: center;
+
+body{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  padding: 18% 7% 15% 7%;
+  
+  /* Test */
+  /*background-color: hwb(0 0% 0% / 0.4627450980392157);*/
 }
 
-/* Button */
-.button {
-  display: grid;
-  background-color: skyblue;
-  border: 1px black solid;
-  border-radius: 5px;
+.navbar {
+  display: flex;
+  width: 90%;
+  justify-content: center; /* ou space-around / space-between selon l'espacement voulu */
+  align-items: center;    
+}
 
-  width: auto;
-  height: auto;
+.nav-link {
+  /* Display */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 5px;
+  
+  /* Background */
+  background-size: 100% 100%; 
+  background-position: center; 
+  background-repeat: no-repeat; 
+  background-color: transparent;
+  background-image: url('../IMAGE/ICON/button_up.png');
 
+  /* Text */
+  font-size: clamp(9px , 1dvh, 30px);
+  color: hwb(114 78% 0%);
   text-align: center;
-  font-size: 1em;
   text-decoration: none; /* Enleve le soulignement par defaut des liens <a> */
+  font-family: monospace;
+  font-weight: bold;
+
+  /* Size */
+  flex: 1;
+  height: 35px;
+}
+.nav-link:active{
+  background-image: url('../IMAGE/ICON/button_down.png'); 
+}
+
+main{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+h1, h2, h3{
+  /* Display */
+  
+
+  /* Text */
+  color: black;
+  text-align: center;
+
+  /* background-color: hwb(224 0% 0% / 0.4627450980392157);*/
+
+}
+p{
+  /* Text */
+  text-align: center;
+
+  padding: 0px 30px 0px 30px;
+
+  /*background-color: hwb(136 0% 0% / 0.4627450980392157);*/
+
+}
+.image{
+  /* Size */
+  width: 80%;
+  height: 35%;
+
+  /* Border */
+  border: 1px black solid;
+  border-radius: 50px;
+  
+  background-size: 100% 100%
+}
+
+.log {  
+  width: 90%; /* Ou une largeur fixe si besoin */
+  margin-left: 0;
+  margin-right: auto;
+  text-align: left;
+}
+.log-list{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  /*background-color: red;*/
+}
+
+.log-text{
+  text-align: left;
+}
+
+.footbar{
+  /* Display */
+  display: flex;
+  flex-direction: row;
+
+  justify-content: center;
+
+  /* Size */
+  width: 94%;
+  height: 7%;
+
+  /* Marge */
+  margin-top: auto;
+  
+  /* background-color: hwb(240 0% 0% / 0.49019607843137253); */
+  
+}
+.foot-discord{
+  /* Size */
+  width: 7%;
+  height: 100%;
+
+  /* Background */
+  background-image: url('../IMAGE/ICON/icon-discord.png');
+  background-size: 100% 100%;
 }

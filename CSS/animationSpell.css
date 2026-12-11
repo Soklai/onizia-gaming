@@ -1,0 +1,183 @@
+/* ---Character => Animation spell--- */
+
+/* ---Base--- */
+.animSpell {
+  /* Display */
+  display: flex; /* Cache l'élément */
+
+  /* Position */
+  position: absolute; /* Survole les élément de base */
+  z-index: 999; /* Niveau de supperposition: 1000 = Character | Spell = 999 */
+
+  left: 0%; /* Position a partir de gauche */
+  transform-origin: bottom center; /* Point d'ancrage de l'image */
+
+  /* Size */
+  width: 64px; /* Taille de la largeur */
+  height: 64px; /* Taille de la hauteur */
+  
+  /* Background */
+  background-repeat: no-repeat; /* Bloque la répètition de l'image */
+
+  /* Other */
+  overflow: hidden; /* Cache une partie de l'animation si elle dépasse du parent */
+}
+
+/* ---Add--- */
+/* Base */
+.ralentissement {
+  top: 64px; /* Position a partie du haut */
+  transform: scale(3); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 3 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.recule {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 2 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.avance {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 2 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.prevention {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 2 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+
+/* Guerrier */
+.charge {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 2 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.appuie {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.motivation {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+
+/* Archer */
+.flecherecule {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.grappin {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.flechepropulsive {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+
+/* Prêtre */
+.bouclier {
+  top: 25px; /* Position a partie du haut */
+  transform: scale(1); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 3 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.purification {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.resurection {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+
+/* Démon */
+.exilprolonge {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 2 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.malediction {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.silence {
+  top: 15px; /* Position a partie du haut */
+  transform: scale(1.25); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 3 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+
+/* Assassin */
+.affaiblissement {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 2 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.execution {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.poison {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+
+/* Druide */
+.amplification {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 2 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.armuresylvestre {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 4 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+.celerite {
+  top: 55px; /* Position a partie du haut */
+  transform: scale(2); /* Augmente la taille de l'élément */
+  
+  animation: spell-animation 0.5s steps(4) 3 forwards; /* Animation, durée, nombre frame, boucle ? */
+}
+
+/* Other */
+.displayNone{
+  display: none;
+}
+
+
+/* ---Key Frame--- */
+@keyframes spell-animation {
+  0% { background-position-y: 0px; } /* Départ de la position Y de l'animation */
+  100% { background-position-y: -256px; } /* Fin de la position Y de l'animation */
+}
