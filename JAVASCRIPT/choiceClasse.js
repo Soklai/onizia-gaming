@@ -99,7 +99,7 @@ export class ChoiceClasse{
     this._textPlayerName.textContent = `?Pseudo? quelle classe ?`;
     
     // Profile
-    for(let i = 0; i < 6; i++){ this._allElemClasseProfile[i].style.backgroundImage = `url('../IMAGE/CHARACTER/${this._listClasse[i]._id}/profile.png')`; }  
+    for(let i = 0; i < 6; i++){ this._allElemClasseProfile[i].style.backgroundImage = `url('./IMAGE/CHARACTER/${this._listClasse[i]._id}/profile.png')`; }  
     
     // Button
     this._buttonChoiceClasse.textContent = "Valide";
