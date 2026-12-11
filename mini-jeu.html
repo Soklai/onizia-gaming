@@ -1,98 +1,162 @@
-<!DOCTYPE html> <html lang=fr>
+<!DOCTYPE html>
 
-<html>
+<html lang=fr>
   <head>
     <meta charset="utf-8">
     <link href="CSS/mini_jeu.css" rel="stylesheet">
-    <link href="CSS/weather.css" rel="stylesheet">
+    <link href="CSS/game.css" rel="stylesheet">
     <link href="CSS/grid.css" rel="stylesheet">
-    <link href="CSS/ui.css" rel="stylesheet">
+    <link href="CSS/ui.css" rel="stylesheet">   
     <link href="CSS/character.css" rel="stylesheet">
-    <link href="CSS/effect.css" rel="stylesheet">
-    <link href="CSS/spell.css" rel="stylesheet">
+    <link href="CSS/animationSpell.css" rel="stylesheet">
+    <link href="CSS/weather.css" rel="stylesheet">
     
-    
-        <script type="module" src="./JAVASCRIPT/main.js"></script>
-
-    <Title>Onizia Gaming></Title>
+    <Title>Onizia Gaming</Title>
     
   </head>
   
-
   <body>
-    <div id="hiddenGame" class="hiddenGame">
-      <div class="textHiddenGame"></div>
-    </div>
 
-    <div id="debugWindow" class="debugWindow">
-      <div class="debugText">Debug</div>
-      <button id="debugButton" class="buttonBase">Debug</button>
-    </div>
-    
-    <div id="containerVictory" class="containerVictory">
-      <div class="textVictory"> Le gagnant est TRICHEUR ! </div>       
-      <div class="containerButtonVictory">
-        <button id="buttonRestart" class="buttonBase">Restart</button>
-        <button id="buttonQuit" class="buttonBase">Quit</button>
-      </div>            
-    </div>
-
-    <div class="game-container">    
-      <div id="gridTile" class="gridTile"></div>
-    
-      <div id="character0" class="character">
-        <div class="animSpell"></div>
-        <div class="contTarget"></div>         
-      </div>
-    
-      <div id="character1" class="character">
-        <div class="animSpell"></div>
-        <div class="contTarget"></div>          
-      </div>
-
-      <div id="character2" class="character">
-        <div class="animSpell"></div>
-        <div class="contTarget"></div>        
-      </div>
-
-      <div id="character3" class="character">
-        <div class="animSpell"></div>
-        <div class="contTarget"></div>         
-      </div>
-
-      <div id="elemWeather"></div>
-    </div>
+    <div id="contChoiceClasse" class="contChoiceClasse">
+      <label for="champTextPseudo" id="labelTextPseudo" class="labelTextPseudo"></label>
+      <input type="text" id="champTextPseudo" class="champTextPseudo" name="Pseudo" maxlength="10" placeholder="Ex: Soklai"></input>   
+      <div id="textPlayerName" class="textPlayerName"></div>
       
-    <div class="containerUI">
+      <div id="contChoiceProfile" class="contChoiceProfile">
+        
+        <div id="elemClasseProfile0" class="elemClasseProfile"></div>
+        <div id="elemClasseProfile1" class="elemClasseProfile"></div>
+        <div id="elemClasseProfile2" class="elemClasseProfile"></div>
+        <div id="elemClasseProfile3" class="elemClasseProfile"></div>
+        <div id="elemClasseProfile4" class="elemClasseProfile"></div>
+        <div id="elemClasseProfile5" class="elemClasseProfile"></div>
+      
+      </div>
 
-      <div class="contInfoPlayer">
-        <div class="contInfoPlayerLeft">
-          <div class="elemCharacterInfoPlayerLeft"></div>
-          <div class="elemTextInfoPlayerLeft"></div>
+      <div id="textClasseDetail" class="textClasseDetail"></div>
+      
+      <div id="contSpell" class="contSpell">
+        
+        <div id="contSpellDetail0" class="contSpellDetail">
+          <div id="iconSpell" class="iconSpell"></div>
+          <div id="textSpell" class="textSpell"></div>
+        </div>
+        
+        <div id="contSpellDetail1" class="contSpellDetail">
+          <div id="iconSpell" class="iconSpell"></div>
+          <div id="textSpell" class="textSpell"></div>
+        </div>
+        
+        <div id="contSpellDetail2" class="contSpellDetail">
+          <div id="iconSpell" class="iconSpell"></div>
+          <div id="textSpell" class="textSpell"></div>
         </div>
 
-        <div class="contInfoPlayerRight">
-          <div class="elemTextInfoPlayerRight"></div>
-          <div class="elemCharacterInfoPlayerRight"></div>
+        <div id="contSpellDetail3" class="contSpellDetail">
+          <div id="iconSpell" class="iconSpell"></div>
+          <div id="textSpell" class="textSpell"></div>
+        </div>
+
+        <div id="contSpellDetail4" class="contSpellDetail">
+          <div id="iconSpell" class="iconSpell"></div>
+          <div id="textSpell" class="textSpell"></div>
+        </div> 
+      
+      </div>
+      
+      <button id="buttonChoiceClasse" class="buttonChoiceClasse"></button>
+    </div>
+    
+    <!-- <div id="hiddenGame" class="hiddenGame">
+      <div class="textHiddenGame"></div>
+    </div> -->
+
+    <div id="debugWindow" class="debugWindow displayNone">
+      <div id="debugText" class="debugText">Debug</div>
+      <button id="debugButton" class="debugButton">Debug</button>
+    </div>
+    
+    <div id="contAlertError" class="contAlertError displayNone">
+      <div id="textAlertError" class="textAlertError">Alert Error !</div>
+      <button id="buttonAlertError" class="buttonAlertError">Ok</button>
+    </div>
+    
+    <div id="gameCont" class="gameCont">    
+      <div id="gridTile" class="gridTile"></div>
+
+      <div id="elemWeather" class="weather"></div>
+      
+      <div id="alertPhase" class="alertPhase displayNone"></div>
+      
+      <div id="contVictory" class="contVictory displayNone">
+        <div id="textVictory" class="textVictory"></div>       
+        <div id="contButtonVictory" class="contButtonVictory">
+          <button id="buttonRestart" class="buttonRestart">Recommencer</button>
+          <button id="buttonQuit" class="buttonQuit">Accueil</button>
+        </div>            
+      </div>
+    
+    </div>
+      
+    <div id="contUi" class="contUi">
+
+      <div id="contInfoPlayer" class="contInfoPlayer">
+        
+        <div id="contInfoPlayerLeft" class="contInfoPlayerLeft">
+          <div id="elemCharacterInfoPlayerLeft" class="elemCharacterInfoPlayerLeft"></div>
+          <div id="elemTextInfoPlayerLeft" class="elemTextInfoPlayerLeft"></div>
+        </div>
+
+        <div id="contInfoPlayerRight" class="contInfoPlayerRight">
+          <div id="elemTextInfoPlayerRight" class="elemTextInfoPlayerRight"></div>
+          <div id="elemCharacterInfoPlayerRight" class="elemCharacterInfoPlayerRight"></div>
         </div>        
       </div>
 
       <div id="logFight" class="logFight"></div>
 
-      <div class="containerAction">
-        <button id="buttonMove" class="buttonBase">Move</button>
-        <button id="buttonPass" class="buttonBase">Pass</button>
+      <div id="contAction" class="contAction displayNone">
+        <button id="buttonMove" class="buttonMove">Avance</button>
+        <button id="buttonPass" class="buttonPass">Passe</button>
       </div>
 
-      <div class="containerHand">
-        <div id="tileHandSlot0" class="tileHand"></div>
-        <div id="tileHandSlot1" class="tileHand"></div>
-        <div id="tileHandSlot2" class="tileHand"></div>
-        <!--<div id="tileHandSlot3" class="tileHand"></div>
-        <div id="tileHandSlot4" class="tileHand"></div> -->
+      <div id="contHand" class="contHand displayNone">
+        
+        <div id="tileHand0" class="tileHand">
+          <div class="tileHandText"></div>
+          <div id="tileHandHidden"></div>
+          <div class="tileHandIcon"></div>
+        </div>
+        
+        <div id="tileHand1" class="tileHand"> 
+          <div id="tileHandHidden"></div>
+          <div class="tileHandText"></div>
+          <div class="tileHandIcon"></div>
+        </div>
+        
+        <div id="tileHand2" class="tileHand">
+          <div id="tileHandHidden"></div>
+          <div class="tileHandText"></div>
+          <div class="tileHandIcon"></div>
+        </div>
+
+        <div id="tileHand3" class="tileHand">
+          <div id="tileHandHidden"></div>
+          <div class="tileHandText"></div>
+          <div class="tileHandIcon"></div>
+        </div>
+
+        <div id="tileHand4" class="tileHand">
+          <div id="tileHandHidden"></div>
+          <div class="tileHandText"></div>
+          <div class="tileHandIcon"></div>
+        </div>
+        
       </div>
         
     </div>
-      
+    
+    <script type="module" src="./JAVASCRIPT/main.js"></script>
+     
   </body>
 </html>
